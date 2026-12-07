@@ -615,3 +615,16 @@ html[data-mode="single"] .lot-note { font-size: .62em; }
 }
 /* Modo libro: etiquetas de la ficha un poco mayores (7 → 7,6 px a 1366 px; no hay más espacio sin rediseñar). */
 .spec dt { font-size: .67em; letter-spacing: .18em; }
+
+/* Sello flotante CERICE 360 (descartable, ≥ 24 px WCAG 2.5.8 y oculto bajo telón/visor) */
+#c360-sello { position: fixed; left: 14px; bottom: 96px; z-index: 2500; display: flex; align-items: center; gap: 2px; padding: 2px 4px 2px 11px; font: 600 12px/1 var(--f-sans); color: #f2f2f2; background: rgba(18, 18, 20, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s, border-color .2s; }
+#c360-sello[hidden] { display: none; }
+#c360-sello.c360-on { opacity: .92; transform: none; }
+#c360-sello:hover { opacity: 1; border-color: rgba(255, 122, 0, .6); }
+.intro-on #c360-sello, html.lb-open #c360-sello { visibility: hidden; opacity: 0; pointer-events: none; }
+html.lite #c360-sello { -webkit-backdrop-filter: none; backdrop-filter: none; }
+#c360-sello a { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; text-decoration: none; color: inherit; }
+#c360-sello .c360-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff7a00; box-shadow: 0 0 8px #ff7a00; flex: 0 0 auto; }
+#c360-sello b { color: #ff8c1a; font-weight: 800; }
+#c360-x { margin-left: 2px; width: 26px; height: 26px; display: inline-grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #c8c8c8; font-size: 15px; line-height: 1; cursor: pointer; padding: 0; }
+#c360-x:hover { color: #fff; }

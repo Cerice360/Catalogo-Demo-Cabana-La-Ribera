@@ -93,6 +93,18 @@
     intro.addEventListener('click', function () { if (Date.now() - t0 > 700) endIntro(); });
     var t0 = Date.now();
   }
+
+  /* ---------- sello flotante descartable ---------- */
+  var initSello = function () {
+    var s = document.getElementById('c360-sello'), x = document.getElementById('c360-x');
+    if (!s) return;
+    try { if (localStorage.getItem('c360sello') === 'off') { s.remove(); return; } } catch (e) { /* ignorar */ }
+    var show = function () { s.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('c360-on'); }); }); };
+    if (introDone) show(); else onIntroDone.push(show);
+    if (x) x.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); s.remove(); try { localStorage.setItem('c360sello', 'off'); } catch (e) { /* ignorar */ } });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSello); else initSello();
+
   if (reduced) return;
 
   /* ---------- polvo dorado (sprite pre-dibujado, 30 fps) ---------- */
